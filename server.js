@@ -30,6 +30,11 @@ app.use(
     extensions: ['html'],
     dotfiles: 'ignore',
     index: 'index.html',
+    setHeaders: (res, filePath) => {
+      if (/\.(woff2|woff)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
   })
 );
 

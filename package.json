@@ -10,23 +10,14 @@
     "lint": "node --check server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/rupertviglione/seivabom.git"
-  },
-  "author": "ngr",
+  "author": "Clara Studio",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/rupertviglione/seivabom/issues"
-  },
-  "homepage": "https://github.com/rupertviglione/seivabom#readme",
   "dependencies": {
     "bootstrap": "^5.1.3",
     "express": "^5.3.0",
     "lazysizes": "^5.3.2",
     "lite-server": "^2.6.1",
     "lite-youtube-embed": "^0.2.0",
-    "media-chrome": "^0.6.2",
     "owl-carousel": "^1.0.0",
     "owl.carousel": "^2.3.4",
     "owl.carousel2": "^2.2.2",

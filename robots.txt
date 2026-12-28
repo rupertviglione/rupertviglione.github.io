@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rupertviglione.github.io/sitemap.xml
+Sitemap: https://seivaatelier.clarastudio.pt/sitemap.xml

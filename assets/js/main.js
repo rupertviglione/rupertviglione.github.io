@@ -2,10 +2,24 @@
 (function ($) {
   'use strict';
 
-  $(window).on('load', function () {
-    $('.loader').fadeOut();
-    $('.page-loader').delay(350).fadeOut('slow');
-  });
+  function dismissPageLoader() {
+    var loaders = document.querySelectorAll('.page-loader');
+    for (var i = 0; i < loaders.length; i++) {
+      loaders[i].style.opacity = '0';
+      loaders[i].style.pointerEvents = 'none';
+      loaders[i].style.display = 'none';
+    }
+  }
+
+  /* Ocultar imediatamente qualquer .page-loader residual (sem depender de window.load) */
+  dismissPageLoader();
+  $(document).ready(dismissPageLoader);
+  window.setTimeout(dismissPageLoader, 500);
+  if (document.readyState === 'complete') {
+    dismissPageLoader();
+  } else {
+    $(window).on('load', dismissPageLoader);
+  }
 
   $(document).ready(function () {
     /* Seleccionar vídeo mobile leve (mobvid) em ecrãs pequenos */
@@ -278,35 +292,108 @@
       $('.video-player').mb_YTPlayer();
     }
 
-    if ($.fn.owlCarousel && $('.owl-carousel').length > 0) {
-      $('.owl-carousel').each(function () {
-        var $c = $(this);
-        var isCatGallery = $c.closest('.seiva-cat-gallery').length > 0;
-        var items = $c.data('items') > 0 ? $c.data('items') : 4;
-        var pagination = $c.data('pagination') > 0 && $c.data('pagination') === true;
-        var navigation = $c.data('navigation') > 0 && $c.data('navigation') === true;
-        var owlOpts = {
-          navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
-          nav: navigation,
-          dots: pagination,
-          loop: true,
-          dotsSpeed: 400,
-          items: items,
-          navSpeed: 300,
-          autoplay: 2000,
-          pagination: pagination,
-          navigation: navigation,
-        };
-        if (isCatGallery) {
-          owlOpts.items = 4;
-          owlOpts.itemsDesktop = [1400, 4];
-          owlOpts.itemsDesktopSmall = [1199, 3];
-          owlOpts.itemsTablet = [900, 2];
-          owlOpts.itemsMobile = [560, 1];
-          owlOpts.autoPlay = 3500;
-          owlOpts.stopOnHover = true;
+    function ensureOwlNavControls($el) {
+      if (!$el || !$el.length) return;
+      var owl = $el.data('owlCarousel');
+      if (!owl) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $el.trigger('owl.stop');
+      }
+
+      var el = $el.get(0);
+      if (!el) return;
+
+      var existingPrev = el.querySelector('button.owl-prev');
+      var existingNext = el.querySelector('button.owl-next');
+      if (existingPrev && existingNext) return;
+
+      var oldControls = el.querySelector('.owl-controls');
+      if (oldControls) {
+        oldControls.parentNode.removeChild(oldControls);
+      }
+
+      var controls = document.createElement('div');
+      controls.className = 'owl-controls clickable seiva-owl-controls';
+      controls.setAttribute('role', 'group');
+      controls.setAttribute('aria-label', 'Navegação da galeria');
+
+      var buttons = document.createElement('div');
+      buttons.className = 'owl-buttons';
+
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'owl-prev';
+      prevBtn.setAttribute('aria-label', 'Imagem anterior');
+      prevBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'owl-next';
+      nextBtn.setAttribute('aria-label', 'Imagem seguinte');
+      nextBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+      function stepOwl(delta) {
+        var inst = $el.data('owlCarousel');
+        if (!inst) return;
+        var rawMax = typeof inst.maximumItem === 'number' ? inst.maximumItem : 0;
+        var maxStep = Math.ceil(Math.max(0, rawMax));
+        if (maxStep <= 0) return;
+        if (inst.maximumItem !== maxStep) {
+          inst.maximumItem = maxStep;
         }
-        $c.owlCarousel(owlOpts);
+        var current = typeof inst.currentItem === 'number' ? Math.round(inst.currentItem) : 0;
+        var next = current + delta;
+        if (next > maxStep) next = 0;
+        if (next < 0) next = maxStep;
+        inst.goTo(next);
+      }
+
+      prevBtn.addEventListener('click', function () {
+        stepOwl(-1);
+      });
+      nextBtn.addEventListener('click', function () {
+        stepOwl(1);
+      });
+
+      buttons.appendChild(prevBtn);
+      buttons.appendChild(nextBtn);
+      controls.appendChild(buttons);
+      el.appendChild(controls);
+    }
+
+    if ($.fn.owlCarousel) {
+      $('.owl-carousel, .owl-carouselest, .owl-carouselspecial').each(function () {
+        var $c = $(this);
+        if (!$c.data('owl-init')) {
+          var isCatGallery = $c.closest('.seiva-cat-gallery').length > 0;
+          var items = $c.data('items') > 0 ? $c.data('items') : 4;
+          var pagination = $c.data('pagination') > 0 && $c.data('pagination') === true;
+          var owlOpts = {
+            nav: false,
+            dots: pagination,
+            loop: true,
+            dotsSpeed: 400,
+            items: items,
+            navSpeed: 300,
+            autoplay: 2000,
+            pagination: pagination,
+            navigation: false,
+          };
+          if (isCatGallery) {
+            owlOpts.items = 4;
+            owlOpts.itemsDesktop = [1400, 4];
+            owlOpts.itemsDesktopSmall = [1199, 3];
+            owlOpts.itemsTablet = [900, 2];
+            owlOpts.itemsMobile = [560, 1];
+            owlOpts.autoPlay = 3500;
+            owlOpts.stopOnHover = true;
+          }
+          $c.owlCarousel(owlOpts);
+        }
+        ensureOwlNavControls($c);
       });
     }
 
@@ -415,19 +502,25 @@
           }
         }
 
+        var heroSectionEl = heroCarouselEl.closest('.seiva-hero-section');
+
         function syncHeroSlideClass() {
           var activeSlide = heroCarouselEl.querySelector('.carousel-item.active');
           var isLogo = !!(activeSlide && activeSlide.classList.contains('special'));
           heroCarouselEl.classList.toggle('is-logo-slide', isLogo);
+          if (heroSectionEl) {
+            heroSectionEl.classList.toggle('is-photo-slide', !isLogo);
+          }
         }
 
         heroCarouselEl.addEventListener('slide.bs.carousel', function (ev) {
           clearHeroTimer();
           if (ev && ev.relatedTarget) {
-            heroCarouselEl.classList.toggle(
-              'is-logo-slide',
-              ev.relatedTarget.classList.contains('special')
-            );
+            var nextIsLogo = ev.relatedTarget.classList.contains('special');
+            heroCarouselEl.classList.toggle('is-logo-slide', nextIsLogo);
+            if (heroSectionEl) {
+              heroSectionEl.classList.toggle('is-photo-slide', !nextIsLogo);
+            }
           }
         });
 
@@ -481,6 +574,7 @@
               owl.updateVars();
             }
             $el.trigger('refresh.owl.carousel');
+            ensureOwlNavControls($el);
           });
       }
 

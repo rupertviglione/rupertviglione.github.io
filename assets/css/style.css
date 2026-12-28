@@ -684,9 +684,12 @@ strong {
 
 .hero-photo-title {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 5.2vw, 4.1rem);
-  line-height: 1.1;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3.6vw, 2.85rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
   color: var(--on-dark);
   text-decoration: none;
 }
@@ -1088,11 +1091,35 @@ strong {
 }
 
 .page-hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
-  line-height: 1.08;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.18;
   color: var(--on-dark);
-  max-width: 18ch;
+  max-width: 24ch;
+}
+
+.page-hero-title--brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1;
+  max-width: none;
+}
+
+.page-hero-title--brand .brand-seiva {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  letter-spacing: 0.08em;
+}
+
+.page-hero-title--brand .brand-atelier {
+  font-size: clamp(1.4rem, 2.7vw, 2.1rem);
+  color: var(--on-dark-muted);
+  opacity: 1;
 }
 
 /* Lead Split (Editorial Highlight + Pull Quote)
@@ -2104,32 +2131,8 @@ strong {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.footer-social {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.footer-social-link {
-  width: 42px;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--rule-dark);
-  color: var(--on-dark);
-  text-decoration: none;
-}
-
-.footer-social-link:hover {
-  background: var(--on-dark);
-  color: var(--brand);
-  border-color: var(--on-dark);
+  justify-content: flex-end;
+  gap: 1.25rem;
 }
 
 .seiva-audio-control {

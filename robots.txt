@@ -1,5 +1,4 @@
-User-Agent: *
+User-agent: *
 Allow: /
-Sitemap: https://seivaatelier.pt/sitemap_index.xml
-Sitemap: https://seivaatelier.pt/sitemap.xml
-Sitemap: https://seivaatelier.pt/sitemap_index.xml.gz
+
+Sitemap: https://rupertviglione.github.io/sitemap.xml

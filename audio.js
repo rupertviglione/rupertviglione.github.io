@@ -1,48 +1,54 @@
-function setCookie(c_name,value,exdays)
-{
-    var exdate=new Date();
-    exdate.setDate(exdate.getDate() + exdays);
-    var c_value=escape(value) + 
-    ((exdays===null) ? "" : "; expires="+exdate.toUTCString());
-    document.cookie=c_name + "=" + c_value;
-}
+(function () {
+  'use strict';
 
-function getCookie(c_name)
-{
-    var i,x,y,ARRcookies=document.cookie.split(";");
-    for (i=0;i<ARRcookies.length;i++)
-    {
-      x=ARRcookies[i].substr(0,ARRcookies[i].indexOf("="));
-      y=ARRcookies[i].substr(ARRcookies[i].indexOf("=")+1);
-      x=x.replace(/^\s+|\s+$/g,"");
-      if (x==c_name)
-        {
-        return unescape(y);
-        }
+  function setCookie(name, value, exdays) {
+    var expires = '';
+    if (typeof exdays === 'number') {
+      var date = new Date();
+      date.setDate(date.getDate() + exdays);
+      expires = '; expires=' + date.toUTCString();
+    }
+    document.cookie =
+      encodeURIComponent(name) +
+      '=' +
+      encodeURIComponent(String(value)) +
+      expires +
+      '; path=/; SameSite=Lax';
+  }
+
+  function getCookie(name) {
+    var target = encodeURIComponent(name) + '=';
+    var parts = document.cookie ? document.cookie.split(';') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (part.indexOf(target) === 0) {
+        return decodeURIComponent(part.slice(target.length));
       }
-}
-
-var song = document.getElementsByTagName('audio')[0];
-var played = true;
-var tillPlayed = getCookie('timePlayed');
-function update()
-{
-    if(!played){
-        if(tillPlayed){
-        song.currentTime = tillPlayed;
-        song.play();
-        played = true;
-        }
-        else {
-                song.play();
-                played = true;
-        }
     }
+    return '';
+  }
 
-    else {
-    setCookie('timePlayed', song.currentTime);
+  var song = document.getElementsByTagName('audio')[0];
+  if (!song) {
+    return;
+  }
 
+  var saved = parseFloat(getCookie('timePlayed'));
+  if (!isNaN(saved) && saved > 0) {
+    song.addEventListener(
+      'loadedmetadata',
+      function () {
+        if (saved < song.duration) {
+          song.currentTime = saved;
+        }
+      },
+      { once: true }
+    );
+  }
+
+  setInterval(function () {
+    if (!song.paused && isFinite(song.currentTime)) {
+      setCookie('timePlayed', song.currentTime, 1);
     }
-}
-setInterval(update,1000); 
-// default is 1000 ms; but for testing I set that to 0 ms.. 
+  }, 1000);
+})();

@@ -5,7 +5,7 @@
   "start_url": "../../index.html",
   "display": "standalone",
   "background_color": "#fbf5e9",
-  "theme_color": "#005a23",
+  "theme_color": "#5b6449",
   "icons": [
     {
       "src": "android-icon-192x192.png",

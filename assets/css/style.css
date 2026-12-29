@@ -1,7 +1,7 @@
 /* ==========================================================================
    Seiva Atelier — Bespoke Editorial Design System
    Zero legacy frameworks · Zero specificity overrides
-   Palette: Forest Green (#005a23) & Warm Cream Paper (#fbf5e9)
+   Palette: Seiva Dry Sage Olive (#5b6449) & Warm Cream Paper (#fbf5e9)
    ========================================================================== */
 
 @font-face {
@@ -40,17 +40,18 @@
   --bg-paper: #fbf5e9;
   --bg-surface: #f3ebda;
   --bg-surface-hover: #ebe1cc;
-  --brand: #005a23;
-  --brand-deep: #00431a;
-  --brand-dark: #0e2616;
-  --brand-tint: #e8f0e7;
-  --ink: #1d2a1e;
-  --ink-muted: #465745;
+  --brand: #5b6449;
+  --brand-soft: #899573;
+  --brand-deep: #4c5139;
+  --brand-dark: #333821;
+  --brand-tint: #e8ece1;
+  --ink: #2a2f20;
+  --ink-muted: #525b43;
   --on-dark: #fbf5e9;
-  --on-dark-muted: rgba(251, 245, 233, 0.82);
-  --rule: rgba(0, 90, 35, 0.16);
-  --rule-strong: rgba(0, 90, 35, 0.36);
-  --rule-dark: rgba(251, 245, 233, 0.22);
+  --on-dark-muted: rgba(251, 245, 233, 0.88);
+  --rule: rgba(91, 100, 73, 0.2);
+  --rule-strong: rgba(91, 100, 73, 0.42);
+  --rule-dark: rgba(251, 245, 233, 0.26);
 
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -251,7 +252,7 @@ strong {
 }
 
 .site-header--overlay[data-header-theme="dark"]:not(.is-scrolled) {
-  background: linear-gradient(to bottom, rgba(14, 38, 22, 0.48) 0%, rgba(14, 38, 22, 0) 100%);
+  background: linear-gradient(to bottom, rgba(51, 56, 33, 0.48) 0%, rgba(51, 56, 33, 0) 100%);
   background-repeat: no-repeat;
   border-bottom: 0;
   box-shadow: none;
@@ -389,7 +390,7 @@ strong {
 }
 
 .nav-toggle:hover {
-  background: rgba(0, 90, 35, 0.06);
+  background: rgba(91, 100, 73, 0.08);
 }
 
 .mobile-drawer {
@@ -409,7 +410,7 @@ strong {
 .mobile-drawer-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(14, 38, 22, 0.32);
+  background: rgba(51, 56, 33, 0.32);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   opacity: 0;
@@ -433,7 +434,7 @@ strong {
   padding: 0 1.5rem 2rem;
   overflow-y: auto;
   border-left: 1px solid rgba(232, 222, 200, 0.9);
-  box-shadow: -12px 0 36px rgba(14, 38, 22, 0.12);
+  box-shadow: -12px 0 36px rgba(51, 56, 33, 0.14);
   transform: translateX(100%);
   transition: transform 0.32s var(--ease);
 }
@@ -447,7 +448,7 @@ strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(0, 90, 35, 0.1);
+  border-bottom: 1px solid rgba(91, 100, 73, 0.14);
 }
 
 .mobile-drawer-head .brand-seiva {
@@ -474,7 +475,7 @@ strong {
 }
 
 .mobile-drawer-close:hover {
-  background: rgba(0, 90, 35, 0.06);
+  background: rgba(91, 100, 73, 0.08);
 }
 
 .mobile-drawer-nav {
@@ -500,7 +501,7 @@ strong {
   line-height: 1.3;
   color: var(--brand);
   text-decoration: none;
-  border-bottom: 1px solid rgba(0, 90, 35, 0.09);
+  border-bottom: 1px solid rgba(91, 100, 73, 0.12);
   transition: padding-left 0.22s var(--ease), color 0.22s var(--ease);
 }
 
@@ -529,7 +530,7 @@ strong {
 .mobile-drawer-foot {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(0, 90, 35, 0.1);
+  border-top: 1px solid rgba(91, 100, 73, 0.14);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -547,7 +548,7 @@ strong {
   font-size: 0.84rem;
   color: var(--brand);
   text-decoration: none;
-  border-bottom: 1px solid rgba(0, 90, 35, 0.2);
+  border-bottom: 1px solid rgba(91, 100, 73, 0.28);
   align-self: flex-start;
 }
 
@@ -655,9 +656,9 @@ strong {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 38, 22, 0.72) 0%,
-    rgba(14, 38, 22, 0.26) 48%,
-    rgba(14, 38, 22, 0.24) 100%
+    rgba(51, 56, 33, 0.72) 0%,
+    rgba(51, 56, 33, 0.26) 48%,
+    rgba(51, 56, 33, 0.24) 100%
   );
   pointer-events: none;
 }
@@ -800,7 +801,7 @@ strong {
 }
 
 .home-hero[data-slide-theme="dark"] .hero-arrow {
-  background: rgba(14, 38, 22, 0.56);
+  background: rgba(51, 56, 33, 0.56);
   color: var(--on-dark);
   border-color: var(--rule-dark);
 }
@@ -1043,9 +1044,9 @@ strong {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 38, 22, 0.78) 0%,
-    rgba(14, 38, 22, 0.36) 52%,
-    rgba(14, 38, 22, 0.2) 100%
+    rgba(51, 56, 33, 0.78) 0%,
+    rgba(51, 56, 33, 0.36) 52%,
+    rgba(51, 56, 33, 0.2) 100%
   );
 }
 
@@ -1565,7 +1566,7 @@ strong {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: #0a190f;
+  background: #1d2115;
 }
 
 .seiva-lightbox-img {
